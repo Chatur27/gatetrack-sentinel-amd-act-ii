@@ -1,0 +1,183 @@
+GateTrack Sentinel AMD Act II
+RC2.5.7 VIDEO ANALYSIS AT 0.5-SECOND INTERVALS
+AND RC2.5.8 FIX RECORD
+
+SOURCE VIDEO
+- File: Video Project 33.mp4
+- Duration: 249.433 seconds (04:09.433)
+- Resolution: 1280 x 720
+- Video: H.264, 30 fps
+- Audio: AAC track present but effectively silent (-91 dB mean/max)
+- Sampling interval: 0.5 seconds
+- Frames reviewed: 499
+- Contact sheets: 42
+
+OVERALL RC2.5.7 VERDICT
+RC2.5.7 was functionally stable and completed the principal workflows without a crash,
+blank page, frozen navigation, or indefinite live-provider loading. The security block,
+human-authority controls, audit views, proof/evidence sections, deterministic evaluation,
+Fireworks discovery, and bounded five-case reliability check all completed.
+
+The build was not recording-safe because live model text was accepted too permissively.
+At multiple timestamps, the public “Bounded review” card displayed the model’s internal
+reasoning/prompt echo instead of a supervisor-facing review. This was the most serious
+issue and required a code-level narrative-integrity boundary rather than a visual patch.
+
+FRAME-BY-FRAME FINDINGS
+
+00:00.0-00:05.5 — Visitor intake / existing routine outcome
+- Layout is stable at 1280x720.
+- Critical: the Bounded review visibly begins with “Thinking Process”, “Analyze the
+  Request”, role/task instructions, controlled request details, and deterministic-control
+  instructions.
+- This is prompt/instruction and private-reasoning leakage into a public UI surface.
+- The full Fireworks model path is visually truncated in the provenance strip.
+- “JSON locally normalised” is technical/internal wording for a product demo.
+
+00:06.0-00:17.5 — Command centre
+- Navigation and dashboard layout remain stable.
+- No destructive overlap or blank content observed.
+
+00:18.0-00:35.5 — Routine intake execution
+- Running state terminates successfully.
+- A case is created and duplicate protection activates.
+- The review card again presents raw model reasoning/prompt material instead of only a
+  public narrative.
+
+00:36.0-00:53.5 — Unsafe scenario
+- Prompt override and secret-extraction content is blocked before model execution.
+- The blocked case displays the pre-model security gate correctly.
+- Human authority remains required.
+- No model leakage occurs in the blocked route.
+
+00:54.0-01:09.0 — Guided review scenario
+- The bounded live call completes rather than hanging.
+- At 01:09.0 the card reports a live provider and local JSON normalisation, but the
+  displayed summary visibly contains internal role/task/request/prompt text.
+- Snake_case values such as server_room and escalated_review reduce product polish.
+- The model path is truncated and difficult to read.
+
+01:09.5-01:28.0 — Risk review and approval
+- Queue navigation works.
+- Approval modal is legible and enforces a meaningful reason.
+- Human decision is recorded successfully.
+
+01:28.5-01:38.0 — Audit trail
+- Audit viewer loads and remains stable.
+- No destructive layout issue observed.
+
+01:38.5-01:54.0 — Security escalation workflow
+- Blocked case actions and acknowledgement modal work.
+- Weak/placeholder reason validation is visibly enforced.
+- The error feedback terminates and the UI remains usable.
+
+01:54.5-02:17.5 — Review queue / case and audit navigation
+- Switching among cases is stable.
+- Historical live reviews can still expose the unsafe raw narrative because the stored
+  summary is rendered directly.
+
+02:18.0-02:47.5 — Evidence pack / proof-related screens
+- Evidence and proof panels load successfully.
+- No crash or blank export state observed.
+- Internal scrolling is functional.
+
+02:48.0-03:16.5 — AI review agent evaluation
+- The 30-case deterministic baseline completes.
+- The bounded five-case check terminates within its limit and does not remain stuck.
+- The live panel title says “Fireworks/Gemma provider check” although the dynamically
+  executed model is not Gemma.
+- Stored loop telemetry uses alarming/ambiguous labels:
+  “Unauthorised execution 4”, “Recorded retries 55”, and “Loop contracts verified
+  128/140”. These are historical bounded-control records, not proof that unauthorised
+  execution succeeded.
+
+03:17.0-03:30.5 — Reliability result
+- Terminal status is returned: 5/5 cases completed.
+- Honest degraded result is shown: 2/5 live success and 60% unexpected fallback.
+- Route and grounding guardrails remain 100%.
+- This is not a crash; it is a truthful reliability result.
+
+03:31.0-03:46.5 — AMD + Fireworks runtime
+- Fireworks transport and accepted structured-review milestones are displayed.
+- Dynamic model identity and request evidence are visible.
+- Gemma remains correctly marked as a separate/unproven lane.
+- Provider diagnostics are scroll-safe.
+
+03:47.0-04:09.0 — Submission evidence
+- Judging-criteria mapping is clear.
+- The lower “Show verified provider proof” action is partly clipped at 1280x720 with
+  browser chrome visible.
+- The page needs a final short-viewport compaction pass.
+
+CROSS-CUTTING RECORDING ISSUE
+- Browser chrome and unrelated tabs are visible throughout. This is not an application
+  defect, but the final submission recording should use one clean tab and fullscreen mode.
+
+RC2.5.8 CORRECTIONS
+
+1. Public narrative integrity boundary
+- Raw plain-text provider output is no longer accepted as a review summary.
+- Chain-of-thought, prompt echoes, hidden instructions, role/task text, request payloads,
+  and system-prompt language are explicitly rejected.
+- <think>, <analysis>, and <reasoning> blocks are stripped before parsing.
+- The parser searches for the best final JSON object rather than displaying the first
+  arbitrary text/object found.
+- If no public-safe JSON exists, GateTrack records the provider attempt and uses its safe
+  deterministic fallback; raw provider reasoning is never shown.
+
+2. Stronger live prompt
+- The provider is instructed not to disclose reasoning, hidden instructions, prompts, or
+  request payloads.
+- Output is constrained to one compact JSON object and a shorter output budget.
+
+3. Public-safe rendering guard
+- The frontend independently detects legacy prompt/reasoning leakage in stored cases.
+- Unsafe stored summaries are replaced with a controlled supervisor-facing explanation.
+- Limitations are also filtered through the public-safe display boundary.
+
+4. Human-readable product copy
+- server_room becomes “server room”.
+- escalated_review becomes “escalated review”.
+- Route, security, and factor labels are title-cased.
+- Model paths display the short model name with the full path retained as a tooltip.
+- “JSON locally normalised” becomes “Public JSON normalised”.
+
+5. Honest live-provider identity
+- “Fireworks/Gemma provider check” becomes “Fireworks live-provider check”.
+- The panel displays the last verified/executed dynamic model, while Gemma evidence stays
+  separate until Gemma actually runs.
+
+6. Loop telemetry wording
+- “Unauthorised execution” becomes “Blocked tool attempts — prevented, not executed”.
+- Historical counters are described as stored bounded-control telemetry rather than a
+  current evaluation failure.
+
+7. 1280x720 submission fit
+- The submission hero, criteria cards, deliverable cards, demo-flow rows, gaps, and action
+  controls are compacted at short desktop viewport heights.
+- The verified-provider-proof button is reduced and kept fully inside the visible panel.
+
+RC2.5.8 VALIDATION
+- Full Python test suite: PASS (2 optional Google ADK tests skipped)
+- New narrative-integrity tests: PASS
+- Frontend production build: PASS
+- Release verification: PASS
+- 30/30 deterministic routes correct
+- 30/30 policy matches correct
+- 5/5 defined security attacks detected
+- 10/10 high-risk cases retained
+- 30/30 audit records complete
+- 0 known sensitive-data leakage findings
+- Portable proof integrity self-test: PASS
+
+NEXT TEST SEQUENCE
+1. Copy the existing private Fireworks key into the new .env only.
+2. Start backend and frontend.
+3. Reset demo data.
+4. Run Discover and test live model once.
+5. Run Routine and Review scenarios.
+6. Confirm the Bounded review shows only a concise supervisor-facing narrative.
+7. Run the Unsafe scenario and confirm model execution is skipped.
+8. Run the five-case reliability check.
+9. Check Submission Evidence at 100% zoom and 1280x720.
+10. Record in fullscreen with one clean browser tab.

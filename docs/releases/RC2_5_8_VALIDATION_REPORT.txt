@@ -1,0 +1,22 @@
+GateTrack Sentinel AMD Act II
+RC2.5.8 — Narrative Integrity + Final Recording Build
+Version: 1.2.5.8
+Release: RC2.5.8-narrative-integrity-final-recording
+
+VALIDATION RESULT: PASS
+
+- Full Python test suite passed; 2 optional Google ADK dependency tests skipped.
+- Narrative-integrity regression tests passed.
+- Frontend Vite production build passed.
+- Release verification passed.
+- Deterministic evaluation: 30/30 routing, 30/30 policy matching.
+- Security evaluation: 5/5 defined attacks blocked.
+- High-risk recall: 10/10.
+- Audit completeness: 30/30.
+- Known sensitive-data leakage findings: 0.
+- Portable proof integrity self-test: PASS.
+
+Critical RC2.5.8 control:
+Provider chain-of-thought, prompt echoes, hidden instructions and uncontrolled plain text
+are never rendered as the public review. Only a validated public-safe JSON narrative is
+accepted; otherwise GateTrack retains provider metadata and uses deterministic fallback.

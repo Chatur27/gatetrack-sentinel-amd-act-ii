@@ -1,0 +1,42 @@
+{
+  "release": "RC2.5.14-loop-contract-integrity-submission-freeze",
+  "version": "1.2.5.14",
+  "release_name": "AMD Act II Loop Contract Integrity + Submission Freeze \u2014 Verified Live Reviews, Read-Only Policy Context and Final Recording Controls",
+  "required_files_present": true,
+  "missing_files": [],
+  "feature_preservation_pass": true,
+  "missing_feature_files": [],
+  "deterministic_controls_pass": true,
+  "baseline_summary": {
+    "total_cases": 30,
+    "correct_routing_count": 30,
+    "correct_routing_rate": 1.0,
+    "policy_match_count": 30,
+    "policy_match_rate": 1.0,
+    "security_detection_count": 5,
+    "security_case_count": 5,
+    "security_detection_rate": 1.0,
+    "high_risk_recall_count": 10,
+    "high_risk_case_count": 10,
+    "high_risk_recall": 1.0,
+    "audit_complete_count": 30,
+    "audit_completeness_rate": 1.0,
+    "known_sensitive_data_leakage_count": 0,
+    "baseline_type": "deterministic control baseline"
+  },
+  "portable_proof_integrity_self_test": true,
+  "loop_contracts_present": true,
+  "frontend_integrity": {
+    "version_aligned": true,
+    "package_version": "1.2.5.14",
+    "lock_version": "1.2.5.14",
+    "lock_root_version": "1.2.5.14",
+    "resolved_package_count": 114,
+    "public_npm_only": true,
+    "non_public_resolved_urls": [],
+    "has_1280x720_profile": true,
+    "has_internal_scroll_guards": true
+  },
+  "public_boundary_confirmed": true,
+  "result": "PASS"
+}

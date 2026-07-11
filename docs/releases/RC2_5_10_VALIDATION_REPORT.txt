@@ -1,0 +1,41 @@
+GateTrack Sentinel AMD Act II RC2.5.10
+Submission Readability + Provider Status Polish Build
+
+Release: RC2.5.10-submission-readability-provider-status-polish
+Version: 1.2.5.10
+Builder: AUREX SICOS Advisory Ltd
+
+IMPLEMENTED
+- Increased Submission Evidence inner typography by approximately 10% without altering the global navigation shell.
+- Removed residual checklist-panel stretching below the verified-provider-proof action.
+- Kept the provider-proof action slim and recording-safe.
+- Consolidated provider execution, output rejection and deterministic fallback into one compact status event.
+- Shortened visible provider request IDs and added a Copy ID action.
+- Expanded Final Narrative space so "Deterministic fallback" can display in full.
+- Prevented horizontal overflow from long provider/model identifiers.
+- Added conservative acceptance of explicitly marked public final sections after discarding earlier reasoning.
+- Added support for safe dictionary-form provider content and public-summary aliases.
+- Preserved rejection of unmarked reasoning, prompt echoes, hidden instructions and unsafe raw output.
+
+VALIDATION
+- Python tests: 54 passed, 2 skipped, 0 failed.
+- Skips: optional Google ADK dependency only.
+- Frontend production build: PASS.
+- Release verification: PASS.
+- Portable proof integrity self-test: PASS.
+- Deterministic routing: 30/30.
+- Policy matching: 30/30.
+- Security detection: 5/5.
+- High-risk recall: 10/10.
+- Audit completeness: 30/30.
+- Known sensitive-data leakage findings: 0.
+- Backend health/status smoke test: PASS.
+- Version alignment: PASS across backend, frontend package, lockfile and release source.
+- Public npm registry integrity: PASS.
+
+SECURITY / PACKAGING
+- No .env file included.
+- No Fireworks API key included.
+- Runtime database and verified-model state removed before packaging.
+- node_modules and Python cache directories excluded.
+- Production frontend dist included.

@@ -1,0 +1,70 @@
+GateTrack Sentinel — AMD Developer Hackathon Act II
+RC2.5.6 Responsive Flow + Runtime Status Integrity Build
+Version: 1.2.5.6
+Builder: AUREX SICOS Advisory Ltd
+
+VALIDATION SUMMARY
+==================
+
+Automated Python test suite
+- Result: PASS
+- Passed: 43
+- Skipped: 2
+- Skipped tests require the optional Google ADK dependency and do not affect the AMD/Fireworks path.
+
+Release verification
+- Result: PASS
+- Required files present: yes
+- Version alignment: yes
+- Public npm registry integrity: yes
+- 1280×720 profile present: yes
+- Internal scroll guards present: yes
+- Public-safe IP boundary confirmed: yes
+
+Deterministic evaluation
+- Routing: 30/30 correct
+- Policy matching: 30/30 correct
+- Security detection: 5/5
+- High-risk recall: 10/10
+- Audit completeness: 30/30
+- Known sensitive-data leakage findings: 0
+
+Proof integrity
+- Portable proof self-test: PASS
+- Loop contracts present: yes
+
+Frontend
+- Production build: PASS
+- Vite modules transformed: 47
+- Responsive fixes added for desktop, short-height and 1280×720 profiles.
+
+RC2.5.6 FIX SCOPE
+=================
+
+1. Global layout flow
+- Uses one explicit top-bar height and one workspace-header height.
+- Prevents the sidebar introduction and page eyebrow from being hidden beneath headers.
+- Preserves internal navigation scrolling at short viewport heights.
+
+2. Command Centre
+- Keeps the Judging Fit panel and live metrics in one controlled scroll region.
+- Prevents lower judging metrics from disappearing outside the viewport.
+
+3. AMD + Fireworks Runtime
+- Keeps Provider Diagnostics in normal document flow.
+- Scrolls only the diagnostic field list when vertical space is constrained.
+- Prevents Discovered Candidates and Hardware Claim Scope from covering diagnostic rows.
+- Separates provider transport verification from structured-review acceptance.
+- Adds an explicit Structured Review milestone and truthful output-validation fallback state.
+
+4. Submission Evidence
+- Uses content-driven panel height.
+- Keeps the 3-minute demo path internally scrollable on short screens.
+- Keeps Load Review Case, Open Release Checks and Reset Demo Data visible without clipping.
+
+LIVE FIREWORKS BOUNDARY
+=======================
+
+The release contains dynamic Fireworks serverless discovery and probe support. Genuine external
+provider execution must be tested locally with the operator's private FIREWORKS_API_KEY. No secret
+is included in this package.

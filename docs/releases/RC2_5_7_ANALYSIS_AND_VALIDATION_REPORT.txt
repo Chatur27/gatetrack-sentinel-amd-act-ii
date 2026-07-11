@@ -1,0 +1,88 @@
+GateTrack Sentinel AMD Act II
+RC2.5.7 — Bounded Live Execution + Final Layout Build
+Version: 1.2.5.7
+
+SOURCE OBSERVATIONS
+===================
+1. The Fireworks API key is active and has been used successfully. The user screenshot shows a recent Last used timestamp, while the application screenshots show successful provider verification and HTTP 200 responses.
+2. The five-case live reliability check remained in a loading state because the backend could cycle across multiple discovered models and repeat transient attempts before returning.
+3. The visitor triage path showed Attempts: 7 and deterministic fallback after Output Validation. This indicated that provider transport was succeeding, but the application continued model-hopping after structured-output rejection.
+4. The logs showed kimi-k2p5 returning HTTP 500 twice while other serverless candidates returned HTTP 200. The same unhealthy model should not receive an immediate duplicate retry.
+5. Frontend requests had no explicit client timeout or cancellation path, so a long backend call could leave both Run triage and Run live reliability check visually stuck.
+6. The Final Asset Checklist still contained a yellow progress bar that the user asked to remove. The verified-provider-proof button also needed a very small reduction.
+
+RC2.5.7 CORRECTIONS
+====================
+LIVE PROVIDER CONTROL
+- Persists the last model that completed a successful probe or accepted structured review.
+- Reuses that verified model before newly discovered candidates.
+- Confirms a persisted model still exists in the current serverless catalogue before reusing it.
+- Quarantines HTTP 500/503 and model-not-ready candidates for a bounded period.
+- Does not immediately retry the same HTTP 500/503 candidate.
+- Limits each live review to a maximum of two candidate models.
+- Retries only bounded timeout/network failures; output validation terminates safely.
+
+STRUCTURED OUTPUT
+- Normalises fenced JSON, aliases, plain-text responses, missing confidence, missing limitations and omitted controlled policy identifiers.
+- Keeps deterministic route, risk score and policy selection authoritative.
+- If output remains invalid, returns deterministic fallback immediately instead of cycling through the catalogue.
+- Preserves executed-model identity, HTTP status, provider request ID, latency and token usage when transport succeeded but output was rejected.
+
+RELIABILITY CHECK
+- Adds a 60-second overall reliability-check boundary.
+- Returns completed, completed_with_failures or completed_with_timeout as a terminal status.
+- Returns partial results instead of leaving the request unresolved.
+- Adds a frontend request timeout, elapsed-time display and Cancel check control.
+- Guarantees loading-state cleanup in finally blocks.
+
+VISITOR TRIAGE
+- Adds a 45-second frontend request boundary.
+- Guarantees Run triage loading-state cleanup after success, failure, cancellation or timeout.
+- Keeps existing unchanged-submission duplicate protection.
+
+LAYOUT
+- Removed the yellow progress bar beneath Final Asset Checklist.
+- Reduced the verified-provider-proof button by approximately 2 percent.
+- Left the remainder of the Submission Evidence page unchanged.
+
+SECURITY / EVIDENCE BOUNDARY
+- No API key is included in the package.
+- Runtime verified-model state contains only non-secret model metadata and is excluded from Git.
+- Deterministic security blocking, human authority, audit evidence and proof packets remain unchanged.
+
+VALIDATION RESULTS
+==================
+Python test collection: 47 tests
+Passed: 45
+Skipped: 2 optional Google ADK tests
+Failed: 0
+
+New regression coverage:
+- HTTP 500 candidate is quarantined and not retried immediately.
+- Next healthy candidate can complete the bounded review.
+- Output-validation failure stops model-hopping.
+- Transport evidence is retained on output-validation fallback.
+
+Deterministic evaluation:
+- Routing: 30/30
+- Policy matching: 30/30
+- Security detection: 5/5
+- High-risk recall: 10/10
+- Audit completeness: 30/30
+- Known leakage findings: 0
+
+Release verification: PASS
+Portable proof integrity: PASS
+Frontend production build: PASS
+Backend health/status/visitor HTTP smoke test: PASS
+
+LOCAL LIVE TEST STILL REQUIRED
+==============================
+A genuine Fireworks test was not executed in the build environment because the user's private key was not available and must not be embedded. Locally:
+1. Copy the existing private key only into .env.
+2. Restart the backend.
+3. Open AMD Infrastructure and run Discover and test live model once.
+4. Run the Review scenario once.
+5. Run the five-case reliability check.
+6. Confirm the loading state always terminates and that an unhealthy candidate is not retried twice.
+7. Export the AMD evidence pack and verify model, request ID, latency, tokens and fallback state.

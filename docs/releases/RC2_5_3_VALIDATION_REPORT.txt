@@ -1,0 +1,31 @@
+GateTrack Sentinel AMD Act II RC2.5.3 — Validation Report
+=========================================================
+Release: RC2.5.3-fireworks-connectivity-demo-integrity
+Version: 1.2.5.3
+
+VALIDATION RESULTS
+- Python tests: 41 passed, 2 skipped
+- Deterministic evaluation: 30/30 correct routes
+- Policy matching: 30/30
+- Security detection: 5/5
+- High-risk recall: 10/10
+- Audit completeness: 30/30
+- Known sensitive-data leakage findings: 0
+- Portable proof integrity self-test: PASS
+- Release verification: PASS
+- Frontend production build: PASS
+- Backend health/status/probe smoke tests: PASS
+- Weak human-decision reason rejection: PASS (HTTP 422)
+
+FIREWORKS CONNECTIVITY CORRECTION
+- Base URL retained: https://api.fireworks.ai/inference/v1
+- Chat endpoint retained: /chat/completions
+- HTTP 404 classified as model_not_found_or_not_deployed
+- Same non-callable model is not retried
+- One declared serverless fallback model is supported
+- Requested and effective model are recorded separately
+- Gemma execution is claimed only if Gemma actually executes
+
+BOUNDARY
+No private API key was included or used in this validation environment. Live connectivity
+must be tested locally using the Test live connection button after adding the key to .env.

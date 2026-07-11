@@ -1,0 +1,33 @@
+GateTrack Sentinel AMD Act II RC2.5.14
+Loop Contract Integrity + Submission Freeze
+Version: 1.2.5.14
+Release: RC2.5.14-loop-contract-integrity-submission-freeze
+
+VALIDATION RESULTS
+- Python tests: 70 passed, 2 skipped, 0 failed
+- Skipped tests: optional Google ADK dependency unavailable
+- Frontend production build: PASS (49 modules transformed)
+- Release verification: PASS
+- Portable proof integrity self-test: PASS
+- Backend HTTP smoke test: PASS
+- System check on clean database: PASS
+- Read-only policy context: PASS (7 controlled sections; lookup verified)
+- Legacy blocked-attempt reinterpretation: PASS
+- Actual unauthorised-execution failure test: PASS
+
+DETERMINISTIC BASELINE
+- Routing: 30/30
+- Policy matching: 30/30
+- Security detection: 5/5
+- High-risk recall: 10/10
+- Audit completeness: 30/30
+- Known sensitive-data leakage findings: 0
+
+LOOP CONTRACT GATE
+- Prohibited tool attempts blocked before execution are counted as blocked attempts, not executions.
+- A blocked pre-execution attempt remains a bounded contract outcome.
+- The required control fails only for an actual unauthorised execution or an unbounded/exhausted run.
+- Expandable loop diagnostics expose run ID, case ID, loop, attempted tool, terminal state and prevention status.
+
+EXTERNAL SERVICE BOUNDARY
+A real Fireworks call was not repeated in this build environment because the private API key was not available. RC2.5.14 preserves the RC2.5.13 live structured-review path that the user locally demonstrated at 5/5 accepted reviews.

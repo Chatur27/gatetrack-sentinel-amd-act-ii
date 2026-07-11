@@ -1,0 +1,32 @@
+GateTrack Sentinel AMD Act II RC2.5.12
+Final Functional Release Candidate
+
+Implemented:
+- Fireworks native json_schema response formatting.
+- Exact structured-output validator diagnostics.
+- Route aliases, confidence and policy-ID normalisation.
+- Truncation detection via finish_reason=length.
+- Honest five-case reliability status and per-case diagnostics.
+- Branded visitor-outcome empty state.
+- Outcome panel readability increase.
+- Disabled-button cursor correction.
+- Compact, stable Evidence Pack list selection.
+- Feature Test Lab overflow and short-viewport fixes.
+- Submission readability and competition-value additions.
+- Submission copy, judging matrix, video runbook and asset checklist.
+
+Validation summary:
+- 63 tests collected.
+- 61 passed.
+- 2 skipped (optional Google ADK dependencies).
+- Frontend production build: PASS.
+- Release verification: PASS.
+- Portable proof integrity: PASS.
+- Deterministic evaluation: 30/30 routes and 30/30 policy matches.
+- Security detection: 5/5.
+- High-risk recall: 10/10.
+- Audit completeness: 30/30.
+- Known leakage findings: 0.
+
+External boundary:
+A real Fireworks call cannot be performed without the user's private API key. Local testing must verify that the selected serverless model accepts the native JSON schema and produces an accepted bounded review.

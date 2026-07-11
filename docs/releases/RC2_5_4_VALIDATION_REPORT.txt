@@ -1,0 +1,29 @@
+GateTrack Sentinel AMD Act II RC2.5.4 — Validation Report
+
+Release: RC2.5.4-dynamic-serverless-responsive-ui
+Version: 1.2.5.4
+
+Build scope
+- Official Fireworks List Models discovery using supports_serverless=true
+- Dynamic text/chat candidate ranking and minimal connectivity probe
+- Requested, discovered, attempted and successfully executed model states kept separate
+- Known non-serverless requested models skipped by default instead of repeating guaranteed 404 calls
+- Responsive sidebar scrolling, header-offset correction and compact recording layouts
+- Submission readiness panel and clearer provider-vs-GateTrack fallback terminology
+
+Validation
+- Python tests: 43 passed, 2 skipped (optional Google ADK dependency unavailable)
+- Deterministic evaluation: 30/30 routes; 30/30 policy matches; 5/5 security cases; 10/10 high-risk recall; 30/30 complete audit records
+- Known sensitive-data leakage findings: 0
+- Portable proof integrity self-test: PASS
+- Release verification: PASS
+- Frontend production build: PASS
+- Docker configuration included; Docker engine not executed in this environment
+- Real Fireworks inference not executed because no private API key was available in the build environment
+
+Operator test
+1. Put the private Fireworks key only in .env.
+2. Start the backend in GTS_MODEL_MODE=fireworks.
+3. Open AMD infrastructure and click Test live connection.
+4. Confirm catalogue discovery succeeds and a model is labelled effective only after HTTP 200 inference.
+5. Run one Taylor Chen review and export the AMD evidence pack and proof packet.

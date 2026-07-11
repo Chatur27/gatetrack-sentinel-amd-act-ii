@@ -1,0 +1,32 @@
+GateTrack Sentinel AMD Act II RC2.5.13
+Structured Completion + Evidence List Stability
+Release: RC2.5.13-structured-completion-evidence-list-stability
+Version: 1.2.5.13
+
+LIVE STRUCTURED COMPLETION
+- Initial max_tokens: 1024
+- Reasoning effort: none where supported
+- Length-only retry: one bounded retry at max_tokens=2048
+- Native Fireworks JSON Schema: preserved
+- Route and policy guardrails: preserved
+
+LAYOUT FIXES
+- Audit-ready Export cards use intrinsic readable heights.
+- Case selection does not use scrollIntoView or horizontal transforms.
+- Evidence list reserves stable scrollbar space.
+- Feature Test Lab columns are min-width constrained and desktop-responsive.
+
+VALIDATION
+- Python tests: 65 passed, 2 skipped (optional Google ADK)
+- Frontend production build: PASS
+- Release verification: PASS
+- Portable proof integrity: PASS
+- Deterministic routing: 30/30
+- Policy matching: 30/30
+- Security detection: 5/5
+- High-risk recall: 10/10
+- Audit completeness: 30/30
+- Known leakage findings: 0
+
+BOUNDARY
+A real Fireworks review was not executed in the build environment because no private API key was included.

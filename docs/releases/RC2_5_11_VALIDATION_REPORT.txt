@@ -1,0 +1,38 @@
+GateTrack Sentinel AMD Act II RC2.5.12
+Final Functional Release Candidate
+
+Release: RC2.5.12-final-functional-release-candidate
+Version: 1.2.5.12
+
+ISSUES CONFIRMED FROM RC2.5.10 TESTING
+- The browser marked repeated-character text such as "kkkkkkkkkkkk" as an evidence-ready decision reason.
+- The backend correctly rejected that payload with HTTP 422, but the frontend rendered the FastAPI validation object as "[object Object]".
+- Repeated submissions produced repeated 422 log lines without a useful user-facing explanation.
+- Fireworks provider execution remained safe but some bounded response shapes still fell into Output Validation fallback.
+
+RC2.5.12 FIXES
+- Frontend decision-reason validation now mirrors the backend evidence-quality rule.
+- Repeated-character and placeholder reasons are blocked before the request is sent.
+- The modal displays a specific validation explanation and keeps the submit button disabled until the reason is meaningful.
+- FastAPI request validation returns a clean detail string plus field-level errors.
+- The frontend recursively extracts readable messages from string, object, list and FastAPI error payloads.
+- Structured provider repair now supports content-part arrays, nested final-response wrappers, trailing commas, Python-style dictionaries, extra public-summary aliases, textual confidence labels and object-form policy IDs.
+- Existing private-reasoning, prompt-leakage and raw-output safeguards remain active.
+
+VALIDATION RESULTS
+- Python tests: 58 passed, 2 skipped (optional Google ADK dependency), 0 failed.
+- Frontend production build: PASS.
+- Frontend validation utility smoke test: PASS.
+- Release verification: PASS.
+- Routing: 30/30.
+- Policy matching: 30/30.
+- Security detection: 5/5.
+- High-risk recall: 10/10.
+- Audit completeness: 30/30.
+- Known leakage findings: 0.
+- Portable proof integrity: PASS.
+
+SECURITY / PACKAGING
+- No .env file or Fireworks API key is included.
+- Runtime database and verified-model state are excluded.
+- node_modules and Python cache files are excluded.

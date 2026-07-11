@@ -1,0 +1,37 @@
+GateTrack Sentinel AMD Act II RC2.5.14
+Loop Contract Integrity + Submission Freeze
+
+ROOT CAUSE FIXED
+The Feature Test Lab previously treated three read-only local policy-context traces as unauthorised tool executions. The actual live reviews had completed safely, but `local_policy_context` was absent from the grounded-review contract's permitted tool list. Legacy pre-execution blocks were also marked unbounded.
+
+CORRECTIONS
+1. Added `local_policy_context` as a permitted read-only tool for the grounded review contract.
+2. Separated blocked prohibited-tool attempts from actual unauthorised execution.
+3. Reinterpreted legacy blocked-before-execution records as bounded contract outcomes.
+4. Added `blocked_tool_attempts`, `unauthorized_tool_executions`, contract termination rate and diagnostics to loop summaries.
+5. Changed the required release gate to require:
+   - every run terminates within its contract; and
+   - actual unauthorised executions equal zero.
+6. Added expandable loop diagnostics to Feature Test Lab.
+7. Replaced the ambiguous policy-service warning with a verified read-only policy-context check.
+8. Updated release identity to RC2.5.14 and froze functional scope for submission preparation.
+
+EXPECTED LOCAL RESULT AFTER RUNNING THE THREE DEMO CASES
+- Required controls passed: 9/9
+- Bounded loop contracts: PASS
+- 0 unauthorised executions
+- Policy context readiness: PASS
+
+TEST ORDER
+1. Copy your private Fireworks key into the new `.env`.
+2. Start backend and frontend.
+3. Discover and test the live model once.
+4. Reset demo data.
+5. Run Routine, Review and Unsafe once each.
+6. Run the five-case live reliability check.
+7. Run Feature Test Lab automated checks.
+8. Confirm 9/9 required controls and 0 unauthorised executions.
+9. Open loop diagnostics only if a blocked attempt is reported.
+
+SUBMISSION FREEZE
+No broad feature additions should follow this build. After local verification, move to Docker, public GitHub, deployment, video, PDF deck and lablab submission.

@@ -1,0 +1,25 @@
+GateTrack Sentinel AMD Act II RC2.5.2 — Validation Report
+=========================================================
+Release: RC2.5.2-live-amd-evidence-integrity
+Version: 1.2.5.2
+
+Validated in the build environment:
+- Python test suite: PASS (39 passed, 2 skipped)
+- Deterministic evaluation: PASS (30/30 routing, 30/30 policy match)
+- Security detection: PASS (5/5)
+- High-risk recall: PASS (10/10)
+- Audit completeness: PASS (30/30)
+- Known sensitive-data leakage findings: 0
+- Portable SHA-256 proof self-test: PASS
+- Release verification script: PASS
+- Frontend production build: PASS (Vite)
+- Backend HTTP smoke test: PASS (/api/health and /api/amd/status)
+
+Fireworks live lane:
+- Implemented and regression-tested using a mocked Fireworks-compatible response.
+- A real external provider call was not executed in this offline build environment because no user API key was available.
+- The user must configure FIREWORKS_API_KEY locally and run one live case before final recording.
+
+Docker:
+- Docker files are included.
+- Docker runtime validation was not performed because Docker was unavailable in the build environment.
