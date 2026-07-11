@@ -1,40 +1,42 @@
-# GateTrack Sentinel — AMD Act II RC2.5.14 — Loop Contract Integrity + Submission Freeze
+# GateTrack Sentinel — AMD Act II RC2.5.14
 
-**AUREX SICOS Advisory Ltd · GateTrack product line · `RC2.5.13-structured-completion-evidence-list-stability` / `v1.2.5.14`**
+**Loop Contract Integrity + Submission Freeze**  
+**AUREX SICOS Advisory Ltd · GateTrack product line · `RC2.5.14-loop-contract-integrity-submission-freeze` · `v1.2.5.14`**
 
-GateTrack Sentinel is the human-governed AI control layer within the broader GateTrack product vision. This AMD Developer Hackathon Act II build combines the GateTrack product workflow with Sentinel’s deterministic controls, bounded AI review, audit trail, portable proof packets and an evidence-producing Fireworks/Gemma provider lane.
+![GateTrack Sentinel AMD Act II](docs/assets/submission/cover.png)
 
-> Synthetic educational demonstration only. It does not make legal, regulatory, security, immigration, sanctions, AML/CFT or compliance decisions.
+GateTrack Sentinel is a human-governed AI control and evidence layer for operational visitor-risk workflows. This AMD Developer Hackathon Act II build combines deterministic validation, security screening, risk routing, read-only policy grounding, bounded Fireworks AI review, human authority, audit trails, loop contracts and portable tamper-evident proof packets.
 
-## RC2.5.13 structured completion and evidence-list stability
+> **Public-safe synthetic demonstration only.** This repository does not contain real visitor data, biometric data, client policies or production screening databases. It does not make legal, regulatory, security, immigration, sanctions, AML/CFT or compliance decisions.
 
-RC2.5.13 keeps the verified Fireworks transport and fixes the final two blockers found during live testing: truncated structured JSON and collapsed evidence-list cards. Live reviews now start with a 1024-token output budget, suppress model reasoning where supported, and receive one bounded 2048-token retry only when `finish_reason=length`.
+## Submission release
 
-The Feature Test Lab is also width-contained at browser zoom changes, and Evidence Pack selection no longer shifts or overlaps cards.
+RC2.5.14 is the submission-freeze build. It preserves the structured-completion and Evidence Pack stability work introduced in RC2.5.13 and adds the final execution-governance corrections:
 
-## Release lineage
+- permitted read-only policy context is recorded correctly within the grounded-review loop contract;
+- blocked tool attempts are distinguished from actual unauthorised executions;
+- all operational stages expose bounded goals, permitted tools, verification outcomes and stop reasons;
+- policy readiness is checked against the controlled local corpus;
+- Fireworks structured-review output remains advisory and cannot alter the deterministic route;
+- the 1280×720 recording profile and internal scroll guards are preserved for the final demonstration.
 
-```text
-Original GateTrack product vision
-        +
-Validated GateTrack Sentinel RC2.3.8 proof engine
-        +
-RC2.5.1 judging/runtime polish
-        ↓
-RC2.5.13 Structured Completion + Evidence List Stability Build
-```
+## Verified evidence snapshot
 
-## What RC2.5.13 adds
+The public evidence bundle under [`artifacts/evidence/GTS-20260710-537004`](artifacts/evidence/GTS-20260710-537004) records a successful synthetic routine case with:
 
-- Starts bounded Fireworks review generation with `max_tokens=1024`.
-- Sends `reasoning_effort=none` where supported so the budget is spent on the public JSON object.
-- Retries exactly once at `max_tokens=2048` only after `finish_reason=length`.
-- Preserves native Fireworks JSON Schema and deterministic route/policy guardrails.
-- Records a precise terminal error if the bounded retry is still truncated.
-- Restores readable intrinsic heights to Audit-ready Export cards.
-- Removes selection-driven horizontal movement from the Evidence Pack list.
-- Contains the Feature Test Lab grid so the right panel remains visible at different desktop zoom levels.
-- Preserves the accepted Submission Evidence layout and all public-safety controls.
+- live Fireworks provider execution;
+- effective model `accounts/fireworks/models/qwen3p7-plus`;
+- requested Gemma path retained as the requested model, but not claimed as executed;
+- HTTP `200` provider response;
+- structured output accepted;
+- deterministic route consistency verified;
+- policy grounding verified against `VP-1.1`;
+- no deterministic fallback;
+- six bounded loop records;
+- zero unauthorised tool attempts;
+- portable SHA-256 proof verification.
+
+The application records provider execution metadata. It does **not** independently attest the physical GPU identity behind the provider request. Specific AMD hardware evidence must be corroborated with AMD Developer Cloud or provider-console evidence.
 
 ## Control boundary
 
@@ -47,27 +49,77 @@ Pre-model security gate
         ↓
 Deterministic score, route and policy selection
         ↓
-Fireworks/Gemma bounded narrative OR truthful deterministic fallback
+Read-only controlled policy context
+        ↓
+Bounded Fireworks structured narrative
+        OR truthful deterministic fallback
         ↓
 Named human authority for consequential outcomes
         ↓
-Audit events + loop contracts + evidence export + tamper-evident proof
+Audit events + loop contracts + evidence export + proof packet
 ```
 
-The model cannot alter the deterministic route, risk score, security block, selected policy IDs or final human authority.
+The model cannot change the deterministic risk score, route, security block, selected policy IDs or final human authority.
 
-## Quick start — mock mode first
+## Product workspaces
+
+The frontend includes:
+
+- Command Centre;
+- Visitor Intake;
+- Risk Review;
+- Case Library;
+- Evidence Pack;
+- Audit Trail;
+- AI Review Agent;
+- AMD Infrastructure;
+- Submission Evidence Centre;
+- Feature Test Lab.
+
+## Technology
+
+- **Backend:** Python 3.12, FastAPI, Pydantic, SQLite
+- **Frontend:** React, Vite
+- **AI provider:** Fireworks AI serverless inference with dynamic model discovery
+- **Policy access:** controlled read-only local context and optional MCP adapter
+- **Evidence:** JSON exports, bounded-loop records and portable SHA-256 proof packets
+- **Packaging:** Docker Compose
+- **Quality:** Pytest, Ruff and GitHub Actions
+
+## Quick start — local mock mode
+
+### 1. Clone and enter the repository
 
 ```powershell
-cd gatetrack-sentinel-amd-act-ii-rc2.5.11-human-decision-validation-live-review-repair
+git clone https://github.com/Chatur27/gatetrack-sentinel-amd-act-ii.git
+cd gatetrack-sentinel-amd-act-ii
+```
+
+### 2. Create the Python environment
+
+```powershell
 py -3.12 -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
+```
+
+### 3. Create the local environment file
+
+```powershell
 Copy-Item .env.example .env
+```
+
+The default template uses deterministic mock mode and does not require an API key.
+
+### 4. Start the backend
+
+```powershell
 python -m backend.main
 ```
 
-Second terminal:
+### 5. Start the frontend in a second terminal
 
 ```powershell
 cd frontend
@@ -77,81 +129,73 @@ npm run dev
 
 Open `http://127.0.0.1:5173`.
 
-Using `python -m pip` avoids accidental installation into the user-level Python environment.
+## Fireworks live mode
 
-## Fireworks/Gemma live mode
-
-After the mock test passes, edit `.env`:
+After mock-mode verification, edit `.env`:
 
 ```env
 GTS_MODEL_MODE=fireworks
 GTS_MODEL=accounts/fireworks/models/gemma-3-27b-it
-FIREWORKS_API_KEY=YOUR_KEY_HERE
+FIREWORKS_API_KEY=YOUR_PRIVATE_KEY
 FIREWORKS_BASE_URL=https://api.fireworks.ai/inference/v1
 FIREWORKS_DYNAMIC_DISCOVERY_ENABLED=true
 FIREWORKS_PREFERRED_SERVERLESS_MODEL=
 FIREWORKS_TRY_UNDISCOVERED_REQUESTED_MODEL=false
 ```
 
-Restart the backend. Run the guided Taylor Chen review case, then inspect:
+Restart the backend. GateTrack will retain the requested model for traceability while dynamically selecting only a serverless model that successfully responds. The UI and exported evidence report the effective model truthfully.
 
-- **AMD + Fireworks runtime** page;
-- `/api/amd/status`;
-- the downloaded AMD evidence pack;
-- the proof packet’s `runtime_evidence` section.
-
-A successful live case should record:
-
-```text
-execution_mode: fireworks_live
-model_invoked: true
-live_attempted: true
-fallback_used: false
-provider_request_id: <provider value>
-latency_ms: <measured value>
-token_usage: <provider values>
-```
-
-The requested Gemma path remains visible as the innovation lane. For shared serverless connectivity, GateTrack discovers the current catalogue at runtime and only labels the model that actually returns a successful response as effective.
-
-## Hardware evidence boundary
-
-The application can prove that it called the configured Fireworks provider by recording response metadata. It does **not** independently prove the physical GPU identity behind that provider request. Attach AMD Developer Cloud notebook output or provider-console evidence to corroborate the specific AMD GPU lane.
+Never commit `.env`, API keys, runtime databases or provider caches.
 
 ## Docker quick start
 
 ```powershell
 Copy-Item .env.example .env
-docker compose up --build
+docker compose up --build -d
+docker compose ps
 ```
 
-Open `http://localhost:5173`.
-
-## Recommended test flow
-
-1. Start in mock mode and select **Reset demo data** in the Test Lab.
-2. Run the guided review case and confirm deterministic routing and human review.
-3. Run the unsafe case and confirm the model is skipped before inference.
-4. Export the AMD evidence pack and proof packet; verify the hash appears in the UI.
-5. Switch to Fireworks mode with a valid key and restart the backend.
-6. Reset demo data and run the guided review case once.
-7. Confirm `fireworks_live`, request ID, latency and token evidence.
-8. Run the 30-case deterministic evaluation and automated release checks.
-9. Record the final demo in fullscreen at a fixed zoom.
-
-## Automated validation
+Open `http://localhost:5173` and verify the backend:
 
 ```powershell
-python -m pytest -q
-python scripts/run_evaluation.py
-python scripts/verify_release.py
-cd frontend
-npm run build
+Invoke-RestMethod "http://localhost:8000/api/health"
 ```
 
-Expected release verification result: `PASS`.
+Stop the stack:
 
-## Main API evidence endpoints
+```powershell
+docker compose down
+```
+
+## Recommended verification flow
+
+```powershell
+ruff check .
+pytest -q
+python .\scripts\run_evaluation.py
+python .\scripts\verify_release.py
+python .\scripts\verify_proof_packet.py `
+  ".\artifacts\evidence\GTS-20260710-537004\proof-packet.json" `
+  --tamper-demo
+
+Push-Location .\frontend
+npm ci
+npm run build
+Pop-Location
+```
+
+Required publication gates:
+
+- Ruff passes with no errors;
+- Pytest passes, with only documented optional skips;
+- deterministic evaluation passes;
+- release verifier returns `PASS`;
+- portable proof verification passes;
+- frontend production build succeeds;
+- Docker health check succeeds;
+- no secrets are tracked.
+
+## Main API endpoints
 
 ```text
 GET    /api/health
@@ -163,23 +207,36 @@ GET    /api/proof/{case_id}/verify
 POST   /api/proof/verify-portable
 ```
 
+## Submission assets
+
+- [Pitch deck PDF](docs/assets/submission/GateTrack_Sentinel_AMD_ActII_Pitch_Deck.pdf)
+- [Cover image](docs/assets/submission/cover.png)
+- [Verified evidence exports](artifacts/evidence/GTS-20260710-537004)
+- [Lablab submission copy](docs/submission/LABLAB_SUBMISSION_COPY.md)
+- [Final video runbook](docs/submission/FINAL_VIDEO_RUNBOOK.md)
+- [Judging criteria matrix](docs/submission/JUDGING_CRITERIA_MATRIX.md)
+- [Final asset checklist](docs/submission/FINAL_ASSET_CHECKLIST.md)
+- [RC2.5.14 release notes](docs/submission/RC2_5_14_LOOP_CONTRACT_INTEGRITY_SUBMISSION_FREEZE.md)
+
 ## Repository boundary
 
-This public hackathon edition excludes AUREX SICOS proprietary methods, client policies, commercial GateTrack production code, real visitor information, biometric data and production screening databases.
+This public hackathon edition excludes:
+
+- AUREX SICOS proprietary methods;
+- commercial GateTrack production code;
+- client-specific policies and configurations;
+- real visitor or employee records;
+- biometric data;
+- production screening databases;
+- private credentials and provider secrets.
 
 ## Submission positioning
 
-**Team:** AUREX SICOS  
-**Product:** GateTrack Sentinel  
-**Track:** AMD Developer Hackathon Act II — Unicorn Track  
-**Core claim:** A human-governed compliance intelligence product that turns synthetic operational requests into auditable risk-review evidence while using AMD/Fireworks/Gemma for bounded narrative assistance.
+- **Builder:** AUREX SICOS Advisory Ltd
+- **Product:** GateTrack Sentinel
+- **Track:** AMD Developer Hackathon Act II — Unicorn Track
+- **Core claim:** Human-governed compliance intelligence that converts synthetic operational requests into replayable risk-review evidence while restricting AI to a bounded, policy-grounded advisory role.
 
 ## Licence
 
-Apache License 2.0. See `LICENSE`, `NOTICE` and `docs/IP_BOUNDARY.md`.
-
-## RC2.5.13 Structured Completion + Evidence List Stability
-
-This release uses Fireworks native `json_schema` structured output for bounded supervisor narratives. The deterministic route, score and controlled policy IDs remain authoritative. Exact validator diagnostics are recorded if a live response is rejected, and the deterministic safety fallback remains available.
-
-Submission-ready drafts are under `docs/submission/`.
+Apache License 2.0. See [`LICENSE`](LICENSE), [`NOTICE`](NOTICE) and [`docs/IP_BOUNDARY.md`](docs/IP_BOUNDARY.md).
