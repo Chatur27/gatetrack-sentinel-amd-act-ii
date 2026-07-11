@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from contextlib import asynccontextmanager
 
 import uvicorn
@@ -71,9 +72,24 @@ def create_app(*, db_path: str | None = None) -> FastAPI:
             "Not a production legal, security, or compliance decision system."
         ),
     )
+    configured_origins = [
+        origin.strip()
+        for origin in os.getenv("GTS_CORS_ORIGINS", "").split(",")
+        if origin.strip()
+    ]
+    allowed_origins = list(
+        dict.fromkeys(
+            [
+                "http://127.0.0.1:5173",
+                "http://localhost:5173",
+                *configured_origins,
+            ]
+        )
+    )
+
     application.add_middleware(
         CORSMiddleware,
-        allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+        allow_origins=allowed_origins,
         allow_credentials=False,
         allow_methods=["*"],
         allow_headers=["*"],
