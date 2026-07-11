@@ -1,0 +1,16 @@
+GateTrack Sentinel AMD Act II RC2.5.14 — Final GitHub-Ready Validation
+
+Validated in the artifact environment on 2026-07-11:
+- Python compileall: PASS
+- Pytest suite: PASS (two optional dependency skips)
+- Release verifier: PASS
+- Required files: PASS
+- Deterministic controls: PASS
+- Portable proof self-test: PASS
+- Version alignment: PASS
+- 1280x720 recording profile: PASS
+- Internal scroll guards: PASS
+- Secret-pattern scan for Fireworks keys: PASS (none found)
+- Submission asset cards: 6/6 READY
+
+Frontend source changes are limited to asset-readiness copy and Vercel SPA configuration. The production frontend build had already passed in the user's verified local environment; this offline artifact environment could not reinstall the npm dependency tree.

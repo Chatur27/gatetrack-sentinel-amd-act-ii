@@ -23,5 +23,4 @@ runtime/*.db
 runtime/*.db-*
 runtime/fireworks_verified_model.json
 runtime/fireworks_verified_model.tmp
-
 *.egg-info/

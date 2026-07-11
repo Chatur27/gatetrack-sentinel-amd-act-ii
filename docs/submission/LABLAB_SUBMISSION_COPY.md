@@ -22,3 +22,8 @@ Containerised subscription deployment plus implementation, configuration and com
 
 ## Technology tags
 AMD, Fireworks AI, FastAPI, React, Vite, SQLite, Docker, structured outputs, human-in-the-loop, RegTech, compliance, auditability.
+
+## Public links
+- Live demo: https://gatetrack-sentinel-amd-act-ii-plum.vercel.app
+- Public repository: https://github.com/Chatur27/gatetrack-sentinel-amd-act-ii
+- Public API: https://gatetrack-sentinel-api.onrender.com

@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react'
 import { api } from '../api.js'
 
 const deliverables = [
-  ['Product description', 'Ready', 'Short and long submission text included in docs/submission.'],
-  ['Video presentation', 'Pending', 'Record under 5 minutes and upload directly through lablab.'],
-  ['Public GitHub', 'Pending', 'Publish README, Docker setup, usage instructions and IP boundary.'],
-  ['Demo URL', 'Pending', 'Deploy the containerized app and submit the reachable URL.'],
-  ['Presentation PDF', 'Pending', 'Export the one-page/startup deck for submission.'],
-  ['Containerization', 'Ready', 'Dockerfile and docker-compose remain part of the release.'],
+  ['Product description', 'Ready', 'Final short and long submission copy included in docs/submission.'],
+  ['Video presentation', 'Ready', 'Final three-minute demonstration prepared for Lablab submission.'],
+  ['Public GitHub', 'Ready', 'Public repository, README, CI, Docker setup and IP boundary published.'],
+  ['Demo URL', 'Ready', 'Public Vercel application connected to the Render API.'],
+  ['Presentation PDF', 'Ready', 'Final corrected pitch deck exported in PDF format.'],
+  ['Containerization', 'Ready', 'Dockerfile and Docker Compose configuration included in the release.'],
 ]
 
 export default function SubmissionCentre({ onScenario, onNavigate, onResetComplete }) {

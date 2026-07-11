@@ -7,9 +7,11 @@
 
 ## Live demonstration
 
-[Launch GateTrack Sentinel](https://gatetrack-sentinel-amd-act-ii-plum.vercel.app)
+- **Public application:** https://gatetrack-sentinel-amd-act-ii-plum.vercel.app
+- **Public API:** https://gatetrack-sentinel-api.onrender.com
+- **Health endpoint:** https://gatetrack-sentinel-api.onrender.com/api/health
 
-The public deployment uses synthetic demonstration data only.
+The public deployment uses synthetic demonstration data only. The hosted database may reset during service restarts or redeployments.
 
 GateTrack Sentinel is a human-governed AI control and evidence layer for operational visitor-risk workflows. This AMD Developer Hackathon Act II build combines deterministic validation, security screening, risk routing, read-only policy grounding, bounded Fireworks AI review, human authority, audit trails, loop contracts and portable tamper-evident proof packets.
 

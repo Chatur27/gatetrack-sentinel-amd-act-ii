@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Callable
 from datetime import datetime, timezone
 from time import perf_counter
+from collections.abc import Callable
 from typing import Any
 from uuid import uuid4
 
