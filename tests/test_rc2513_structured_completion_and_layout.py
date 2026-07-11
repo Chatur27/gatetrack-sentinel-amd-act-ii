@@ -30,6 +30,7 @@ def test_testlab_has_contained_responsive_grid():
 
 def test_length_finish_reason_retries_once_with_larger_budget(monkeypatch):
     import httpx
+
     from backend.schemas import PolicyReference, RiskFactor, RiskResult, RiskRoute, VisitorRequest
     from backend.services.reviewer import FireworksReviewProvider
 

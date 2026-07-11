@@ -4,11 +4,11 @@ from fastapi import APIRouter, HTTPException, Query, Request
 
 from backend.schemas import (
     CaseRecord,
+    LoopTestRequest,
     ReplayRequest,
     ReviewDecision,
     ReviewDecisionInput,
     VisitorRequest,
-    LoopTestRequest,
 )
 from backend.services.agent_evaluation import run_agent_evaluation
 from backend.services.evaluation import run_evaluation

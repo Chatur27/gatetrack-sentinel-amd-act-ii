@@ -4,7 +4,14 @@ import json
 
 import httpx
 
-from backend.schemas import CaseStatus, PolicyReference, ReviewDecision, RiskFactor, RiskResult, RiskRoute
+from backend.schemas import (
+    CaseStatus,
+    PolicyReference,
+    ReviewDecision,
+    RiskFactor,
+    RiskResult,
+    RiskRoute,
+)
 from backend.services.reviewer import FireworksReviewProvider
 
 
@@ -170,7 +177,9 @@ def test_fireworks_uses_discovered_serverless_model_without_known_404(monkeypatc
     class FakeResponse:
         text = ""
         def __init__(self, status_code, payload, headers=None):
-            self.status_code = status_code; self._payload = payload; self.headers = headers or {}
+            self.status_code = status_code
+            self._payload = payload
+            self.headers = headers or {}
         def json(self): return self._payload
 
     class FakeClient:
@@ -223,7 +232,9 @@ def test_probe_discovers_and_records_verified_model(monkeypatch):
     class FakeResponse:
         text = ""
         def __init__(self, status_code, payload, headers=None):
-            self.status_code = status_code; self._payload = payload; self.headers = headers or {}
+            self.status_code = status_code
+            self._payload = payload
+            self.headers = headers or {}
         def json(self): return self._payload
 
     class FakeClient:
@@ -254,7 +265,9 @@ def test_operator_can_explicitly_probe_undiscovered_requested_model(monkeypatch)
     class FakeResponse:
         text = ""
         headers = {}
-        def __init__(self, status_code, payload): self.status_code = status_code; self._payload = payload
+        def __init__(self, status_code, payload):
+            self.status_code = status_code
+            self._payload = payload
         def json(self): return self._payload
     class FakeClient:
         def __init__(self, *args, **kwargs): pass
@@ -285,7 +298,9 @@ def test_failed_probe_never_labels_failed_candidate_effective(monkeypatch):
     class FakeResponse:
         text = ""
         headers = {}
-        def __init__(self, status_code, payload): self.status_code = status_code; self._payload = payload
+        def __init__(self, status_code, payload):
+            self.status_code = status_code
+            self._payload = payload
         def json(self): return self._payload
     class FakeClient:
         def __init__(self, *args, **kwargs): pass

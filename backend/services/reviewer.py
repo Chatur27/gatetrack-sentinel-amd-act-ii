@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import asyncio
 import ast
+import asyncio
 import json
 import logging
 import os
@@ -9,8 +9,6 @@ import re
 import sys
 import threading
 import time
-
-import httpx
 from abc import ABC, abstractmethod
 from collections.abc import Awaitable, Callable
 from concurrent.futures import CancelledError as FutureCancelledError
@@ -19,6 +17,7 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
+import httpx
 from pydantic import BaseModel, Field, ValidationError
 
 from backend.schemas import (
@@ -1730,7 +1729,7 @@ class FireworksReviewProvider(ReviewProvider):
 
         models, discovery = self._candidate_plan(force_discovery=True, prefer_verified=False)
         failures: list[dict[str, Any]] = []
-        for index, model in enumerate(models):
+        for _index, model in enumerate(models):
             try:
                 payload, response, latency_ms = self._post_chat(
                     model_name=model,
@@ -1969,13 +1968,20 @@ class FireworksReviewProvider(ReviewProvider):
 
     @staticmethod
     def _category_for_status(status_code: int) -> str:
-        if status_code in {401, 403}: return "authentication"
-        if status_code in {402, 429}: return "quota"
-        if status_code == 404: return "model_not_found_or_not_deployed"
-        if status_code in {408, 504}: return "timeout"
-        if status_code in {409, 425}: return "model_not_ready"
-        if status_code >= 500: return "service_unavailable"
-        if status_code == 400: return "request_validation"
+        if status_code in {401, 403}:
+            return "authentication"
+        if status_code in {402, 429}:
+            return "quota"
+        if status_code == 404:
+            return "model_not_found_or_not_deployed"
+        if status_code in {408, 504}:
+            return "timeout"
+        if status_code in {409, 425}:
+            return "model_not_ready"
+        if status_code >= 500:
+            return "service_unavailable"
+        if status_code == 400:
+            return "request_validation"
         return "agent_error"
 
     @staticmethod
