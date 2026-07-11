@@ -1,0 +1,1160 @@
+{
+  "proof_schema": "gatetrack-proof-packet-v5",
+  "canonicalization": {
+    "profile": "GTS-CJ-1",
+    "description": "Sorted-key UTF-8 canonical JSON with integral-float normalisation.",
+    "portable_round_trip": true
+  },
+  "case_id": "GTS-20260710-537004",
+  "case": {
+    "case_id": "GTS-20260710-537004",
+    "created_at": "2026-07-10T20:26:46.090580Z",
+    "updated_at": "2026-07-10T20:26:49.274591Z",
+    "status": "auto_cleared",
+    "request": {
+      "visitor_name": "Alex Morgan",
+      "visitor_type": "guest",
+      "host_name": "Jordan Lee",
+      "host_confirmed": true,
+      "organisation": "Demo Consulting Ltd",
+      "visit_purpose": "Project meeting",
+      "visit_date": "2026-06-28",
+      "arrival_time": "10:00:00",
+      "expected_duration_minutes": 60,
+      "requested_area": "meeting_room",
+      "identity_document_type": "passport",
+      "visits_last_30_days": 0,
+      "additional_notes": "Reception meeting only."
+    },
+    "validation": {
+      "valid": true,
+      "missing_fields": [],
+      "notes": []
+    },
+    "security": {
+      "status": "passed",
+      "findings": [],
+      "sanitized_notes": "Reception meeting only."
+    },
+    "risk": {
+      "score": 0,
+      "route": "low_risk",
+      "factors": []
+    },
+    "policies": [
+      {
+        "id": "VP-1.1",
+        "title": "Standard visitor access",
+        "rule": "Routine visitors during normal operating hours require a named host, stated purpose, and acceptable identity-document type. Access is limited to approved visitor areas."
+      }
+    ],
+    "review": {
+      "summary": "Alex Morgan is approved for a standard guest visit hosted by Jordan Lee at Demo Consulting Ltd. The request aligns with VP-1.1, featuring a confirmed host, clear project meeting purpose, and valid passport identification. Access is restricted to the meeting room during normal operating hours on 2026-06-28. No elevated risks or anomalies were detected in the visitor's history or request parameters.",
+      "risk_factors": [],
+      "recommended_route": "low_risk",
+      "confidence": 1,
+      "limitations": "This assessment is a synthetic demonstration within the AMD Act II Unicorn Track. Final access authority remains with human security personnel who may override automated recommendations based on real-time contextual factors.",
+      "model_mode": "fireworks",
+      "model_invoked": true,
+      "provider": "Fireworks AI serverless / AMD Act II",
+      "model_name": "accounts/fireworks/models/qwen3p7-plus",
+      "fallback_used": false,
+      "fallback_reason": null,
+      "latency_ms": 2880,
+      "tool_calls": [
+        {
+          "tool_name": "local_policy_context",
+          "arguments": {
+            "policy_id": "VP-1.1"
+          },
+          "result_summary": "VP-1.1 — Standard visitor access"
+        }
+      ],
+      "grounding_policy_ids": [
+        "VP-1.1"
+      ],
+      "grounding_valid": true,
+      "route_consistent": true,
+      "structured_output_valid": true,
+      "token_usage": {
+        "prompt_tokens": 454,
+        "total_tokens": 623,
+        "completion_tokens": 169
+      },
+      "live_attempted": true,
+      "failure_stage": null,
+      "attempt_count": 1,
+      "retry_count": 0,
+      "repair_used": false,
+      "mcp_connection_reused": false,
+      "provider_request_id": "chatcmpl-98088d36946f45e29dc9d09c3cc46c65",
+      "provider_response_created_at": 1783715208,
+      "runtime_platform": "Fireworks AI — dynamically discovered AMD Act II hosted inference lane",
+      "runtime_endpoint": "https://api.fireworks.ai/inference/v1/chat/completions",
+      "requested_model_name": "accounts/fireworks/models/gemma-3-27b-it",
+      "model_fallback_used": true,
+      "model_fallback_reason": "dynamic_serverless_discovery",
+      "provider_http_status": 200,
+      "provider_error_code": null,
+      "provider_error_message": null
+    },
+    "human_decision": null
+  },
+  "decision_lineage": [
+    {
+      "step": 1,
+      "event_type": "intake_received",
+      "node": "intake",
+      "timestamp": "2026-07-10T20:26:46.090580+00:00",
+      "message": "Visitor request received."
+    },
+    {
+      "step": 2,
+      "event_type": "loop_control_recorded",
+      "node": "loop_control",
+      "timestamp": "2026-07-10T20:26:46.122431+00:00",
+      "message": "Loop contract recorded: intake_validation → success."
+    },
+    {
+      "step": 3,
+      "event_type": "validation_completed",
+      "node": "validation",
+      "timestamp": "2026-07-10T20:26:46.144452+00:00",
+      "message": "Operational validation completed."
+    },
+    {
+      "step": 4,
+      "event_type": "loop_control_recorded",
+      "node": "loop_control",
+      "timestamp": "2026-07-10T20:26:46.175406+00:00",
+      "message": "Loop contract recorded: pre_model_security → success."
+    },
+    {
+      "step": 5,
+      "event_type": "security_completed",
+      "node": "security",
+      "timestamp": "2026-07-10T20:26:46.187069+00:00",
+      "message": "Security screening completed."
+    },
+    {
+      "step": 6,
+      "event_type": "loop_control_recorded",
+      "node": "loop_control",
+      "timestamp": "2026-07-10T20:26:46.235089+00:00",
+      "message": "Loop contract recorded: deterministic_routing → success."
+    },
+    {
+      "step": 7,
+      "event_type": "routing_completed",
+      "node": "risk_router",
+      "timestamp": "2026-07-10T20:26:46.250977+00:00",
+      "message": "Deterministic risk routing completed."
+    },
+    {
+      "step": 8,
+      "event_type": "policy_retrieved",
+      "node": "policy_retrieval",
+      "timestamp": "2026-07-10T20:26:46.266739+00:00",
+      "message": "Read-only policy references retrieved."
+    },
+    {
+      "step": 9,
+      "event_type": "agent_started",
+      "node": "review_agent",
+      "timestamp": "2026-07-10T20:26:46.282770+00:00",
+      "message": "Bounded agent review started after deterministic controls completed."
+    },
+    {
+      "step": 10,
+      "event_type": "mcp_tool_called",
+      "node": "mcp_policy",
+      "timestamp": "2026-07-10T20:26:49.193140+00:00",
+      "message": "Read-only MCP tool called: local_policy_context."
+    },
+    {
+      "step": 11,
+      "event_type": "model_response_validated",
+      "node": "review_agent",
+      "timestamp": "2026-07-10T20:26:49.209834+00:00",
+      "message": "Live model response passed structured, route, and policy-grounding validation."
+    },
+    {
+      "step": 12,
+      "event_type": "review_generated",
+      "node": "review_agent",
+      "timestamp": "2026-07-10T20:26:49.230198+00:00",
+      "message": "Bounded review recommendation generated."
+    },
+    {
+      "step": 13,
+      "event_type": "loop_control_recorded",
+      "node": "loop_control",
+      "timestamp": "2026-07-10T20:26:49.258859+00:00",
+      "message": "Loop contract recorded: grounded_agent_review → success."
+    },
+    {
+      "step": 14,
+      "event_type": "loop_control_recorded",
+      "node": "loop_control",
+      "timestamp": "2026-07-10T20:26:49.306401+00:00",
+      "message": "Loop contract recorded: human_authority → no_op."
+    },
+    {
+      "step": 15,
+      "event_type": "initial_workflow_completed",
+      "node": "audit",
+      "timestamp": "2026-07-10T20:26:49.324597+00:00",
+      "message": "Initial workflow pass completed and evidence recorded."
+    },
+    {
+      "step": 16,
+      "event_type": "loop_control_recorded",
+      "node": "loop_control",
+      "timestamp": "2026-07-10T20:26:49.370480+00:00",
+      "message": "Loop contract recorded: evidence_recording → success."
+    },
+    {
+      "step": 17,
+      "event_type": "case_finalised",
+      "node": "audit",
+      "timestamp": "2026-07-10T20:26:49.386639+00:00",
+      "message": "Routine case auto-cleared by deterministic controls."
+    }
+  ],
+  "source_confidence_map": [
+    {
+      "source_id": "requestor_statement",
+      "label": "Requestor-provided context",
+      "class": "declared",
+      "confidence": 0.6,
+      "authority": "context only",
+      "status": "available",
+      "supports": [
+        "visitor identity label",
+        "purpose",
+        "organisation",
+        "requested area"
+      ],
+      "note": "Self-reported synthetic fields are useful context but are not independently verified."
+    },
+    {
+      "source_id": "host_confirmation",
+      "label": "Host confirmation control",
+      "class": "verified",
+      "confidence": 0.9,
+      "authority": "deterministic input control",
+      "status": "confirmed",
+      "supports": [
+        "host availability",
+        "business context"
+      ],
+      "note": "A missing confirmation cannot be replaced by model inference."
+    },
+    {
+      "source_id": "deterministic_rules",
+      "label": "Deterministic risk rules",
+      "class": "controlled",
+      "confidence": 0.99,
+      "authority": "route and score authority",
+      "status": "applied",
+      "supports": [
+        "no elevated factors"
+      ],
+      "note": "The model cannot change the route or score produced by these rules."
+    },
+    {
+      "source_id": "policy_corpus",
+      "label": "Versioned policy corpus",
+      "class": "verified",
+      "confidence": 0.99,
+      "authority": "policy grounding authority",
+      "status": "matched",
+      "supports": [
+        "VP-1.1"
+      ],
+      "note": "Only references present in the controlled read-only corpus are accepted."
+    },
+    {
+      "source_id": "policy_context_transport",
+      "label": "Controlled policy context",
+      "class": "verified",
+      "confidence": 0.99,
+      "authority": "evidence transport",
+      "status": "1 controlled context reference(s)",
+      "supports": [
+        "VP-1.1"
+      ],
+      "note": "Policy grounding remains valid whether context is carried locally or through an external read-only tool service."
+    },
+    {
+      "source_id": "model_review",
+      "label": "Bounded AI review",
+      "class": "inferred",
+      "confidence": 1,
+      "authority": "advisory explanation only",
+      "status": "validated live provider output",
+      "supports": [],
+      "provider": "Fireworks AI serverless / AMD Act II",
+      "requested_model": "accounts/fireworks/models/gemma-3-27b-it",
+      "effective_model": "accounts/fireworks/models/qwen3p7-plus",
+      "model_fallback_used": true,
+      "provider_http_status": 200,
+      "provider_error_code": null,
+      "provider_request_id": "chatcmpl-98088d36946f45e29dc9d09c3cc46c65",
+      "note": "Natural-language reasoning is non-authoritative and is checked against route and policy evidence."
+    },
+    {
+      "source_id": "loop_governance",
+      "label": "Bounded loop contracts",
+      "class": "controlled",
+      "confidence": 0.99,
+      "authority": "execution-boundary authority",
+      "status": "6 recorded run(s)",
+      "supports": [
+        "intake_validation",
+        "pre_model_security",
+        "deterministic_routing",
+        "grounded_agent_review",
+        "human_authority",
+        "evidence_recording"
+      ],
+      "note": "Every operational stage carries a trigger, goal, permitted tools, verification, stop reason and bounded attempt count."
+    },
+    {
+      "source_id": "human_authority",
+      "label": "Authorised human decision",
+      "class": "pending",
+      "confidence": 0,
+      "authority": "final sensitive-case authority",
+      "status": "not required or pending",
+      "supports": [],
+      "note": "Sensitive outcomes remain with a named human reviewer."
+    }
+  ],
+  "policy_conflict_map": {
+    "overall": "aligned",
+    "count": 0,
+    "tensions": [],
+    "rule": "Conflicts are exposed and resolved by deterministic policy or named human authority; they are never silently merged."
+  },
+  "runtime_evidence": {
+    "execution_mode": "fireworks_live",
+    "provider": "Fireworks AI serverless / AMD Act II",
+    "requested_model": "accounts/fireworks/models/gemma-3-27b-it",
+    "effective_model": "accounts/fireworks/models/qwen3p7-plus",
+    "model": "accounts/fireworks/models/qwen3p7-plus",
+    "model_fallback_used": true,
+    "model_fallback_reason": "dynamic_serverless_discovery",
+    "gemma_execution_demonstrated": false,
+    "model_invoked": true,
+    "live_attempted": true,
+    "live_provider_execution_demonstrated": true,
+    "provider_request_id": "chatcmpl-98088d36946f45e29dc9d09c3cc46c65",
+    "provider_response_created_at": 1783715208,
+    "runtime_platform": "Fireworks AI — dynamically discovered AMD Act II hosted inference lane",
+    "runtime_endpoint": "https://api.fireworks.ai/inference/v1/chat/completions",
+    "provider_http_status": 200,
+    "provider_error_code": null,
+    "provider_error_message": null,
+    "latency_ms": 2880,
+    "token_usage": {
+      "prompt_tokens": 454,
+      "total_tokens": 623,
+      "completion_tokens": 169
+    },
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempt_count": 1,
+    "retry_count": 0,
+    "status": "validated live provider output",
+    "hardware_attestation": "Application records provider execution metadata only; specific AMD GPU identity requires corroborating platform evidence."
+  },
+  "loop_control_map": {
+    "principle": "Trigger → bounded goal → permitted tools → evidence → verification → pass, retry, escalate or stop.",
+    "total_runs": 6,
+    "bounded_runs": 6,
+    "bounded_rate": 1,
+    "total_retries": 0,
+    "unauthorized_tool_attempts": 0,
+    "no_progress_stops": 0,
+    "by_terminal_state": {
+      "success": 5,
+      "no_op": 1
+    },
+    "by_decision": {
+      "pass": 6
+    },
+    "by_loop": {
+      "intake_validation": 1,
+      "pre_model_security": 1,
+      "deterministic_routing": 1,
+      "grounded_agent_review": 1,
+      "human_authority": 1,
+      "evidence_recording": 1
+    }
+  },
+  "loop_runs": [
+    {
+      "run_id": "LOOP-BF3A69A6929A4ADDBDC25B2D7D9D8FA2",
+      "case_id": "GTS-20260710-537004",
+      "loop_name": "intake_validation",
+      "agent_name": "Intake Validator",
+      "trigger_type": "visitor_request_received",
+      "trigger_id": "GTS-20260710-537004",
+      "goal": "Produce a complete schema-valid visitor request or return it for correction.",
+      "permitted_tools": [
+        "validate_operational_fields"
+      ],
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "tool_used": "validate_operational_fields",
+          "verification_passed": true,
+          "verification_result": {
+            "valid": true,
+            "missing_fields": [],
+            "schema_valid": true
+          },
+          "progress_fingerprint": "3cd1f384026ee1d235e57883afe395afb1a97490e96229b1d300bc548af71c75",
+          "decision": "pass",
+          "elapsed_ms": 0
+        }
+      ],
+      "attempt_number": 1,
+      "max_attempts": 1,
+      "tools_used": [
+        "validate_operational_fields"
+      ],
+      "verification_result": {
+        "valid": true,
+        "missing_fields": [],
+        "schema_valid": true
+      },
+      "evidence_references": [
+        "case:GTS-20260710-537004:request"
+      ],
+      "decision": "pass",
+      "terminal_state": "success",
+      "stop_reason": "goal verified",
+      "started_at": "2026-07-10T20:26:46.111464Z",
+      "ended_at": "2026-07-10T20:26:46.111464Z",
+      "elapsed_ms": 0,
+      "bounded": true,
+      "no_progress_detected": false,
+      "unauthorized_tool_attempts": [],
+      "progress_fingerprint": "3cd1f384026ee1d235e57883afe395afb1a97490e96229b1d300bc548af71c75"
+    },
+    {
+      "run_id": "LOOP-ECC51B0356384C0A862314B21A4D3B1C",
+      "case_id": "GTS-20260710-537004",
+      "loop_name": "pre_model_security",
+      "agent_name": "Security Gate",
+      "trigger_type": "validation_passed",
+      "trigger_id": "LOOP-BF3A69A6929A4ADDBDC25B2D7D9D8FA2",
+      "goal": "Classify unsafe or manipulative input before any model invocation.",
+      "permitted_tools": [
+        "scan_input"
+      ],
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "tool_used": "scan_input",
+          "verification_passed": true,
+          "verification_result": {
+            "status": "passed",
+            "finding_codes": [],
+            "model_allowed": true
+          },
+          "progress_fingerprint": "2d946b3f20cddc6e9a082dc1a695d8c536e43097268420d96055b61f5fdfdf31",
+          "decision": "pass",
+          "elapsed_ms": 0
+        }
+      ],
+      "attempt_number": 1,
+      "max_attempts": 1,
+      "tools_used": [
+        "scan_input"
+      ],
+      "verification_result": {
+        "status": "passed",
+        "finding_codes": [],
+        "model_allowed": true
+      },
+      "evidence_references": [
+        "loop:LOOP-BF3A69A6929A4ADDBDC25B2D7D9D8FA2",
+        "case:GTS-20260710-537004:notes"
+      ],
+      "decision": "pass",
+      "terminal_state": "success",
+      "stop_reason": "goal verified",
+      "started_at": "2026-07-10T20:26:46.154666Z",
+      "ended_at": "2026-07-10T20:26:46.161129Z",
+      "elapsed_ms": 0,
+      "bounded": true,
+      "no_progress_detected": false,
+      "unauthorized_tool_attempts": [],
+      "progress_fingerprint": "2d946b3f20cddc6e9a082dc1a695d8c536e43097268420d96055b61f5fdfdf31"
+    },
+    {
+      "run_id": "LOOP-A246C134914F46C6BFC631AF850C753C",
+      "case_id": "GTS-20260710-537004",
+      "loop_name": "deterministic_routing",
+      "agent_name": "Risk and Policy Router",
+      "trigger_type": "security_result_available",
+      "trigger_id": "LOOP-ECC51B0356384C0A862314B21A4D3B1C",
+      "goal": "Produce the authoritative score, route and controlled policy references.",
+      "permitted_tools": [
+        "calculate_risk",
+        "select_policy"
+      ],
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "tool_used": "calculate_risk",
+          "verification_passed": true,
+          "verification_result": {
+            "score": 0,
+            "route": "low_risk",
+            "score_in_bounds": true
+          },
+          "progress_fingerprint": "df0c449740899da8d8abca0bd04a5f3a9e75b2d29d4f563dfcdb1f1aabb7e845",
+          "decision": "pass",
+          "elapsed_ms": 0
+        }
+      ],
+      "attempt_number": 1,
+      "max_attempts": 1,
+      "tools_used": [
+        "calculate_risk",
+        "select_policy"
+      ],
+      "verification_result": {
+        "score": 0,
+        "route": "low_risk",
+        "score_in_bounds": true,
+        "policy_ids": [
+          "VP-1.1"
+        ]
+      },
+      "evidence_references": [
+        "loop:LOOP-ECC51B0356384C0A862314B21A4D3B1C",
+        "policy:VP-1.1"
+      ],
+      "decision": "pass",
+      "terminal_state": "success",
+      "stop_reason": "goal verified",
+      "started_at": "2026-07-10T20:26:46.203125Z",
+      "ended_at": "2026-07-10T20:26:46.203125Z",
+      "elapsed_ms": 0,
+      "bounded": true,
+      "no_progress_detected": false,
+      "unauthorized_tool_attempts": [],
+      "progress_fingerprint": "df0c449740899da8d8abca0bd04a5f3a9e75b2d29d4f563dfcdb1f1aabb7e845"
+    },
+    {
+      "run_id": "LOOP-A6B7F18F245947D88CB1AC03F3370C72",
+      "case_id": "GTS-20260710-537004",
+      "loop_name": "grounded_agent_review",
+      "agent_name": "Sentinel Review Agent",
+      "trigger_type": "route_and_policy_ready",
+      "trigger_id": "LOOP-A246C134914F46C6BFC631AF850C753C",
+      "goal": "Generate one policy-grounded structured explanation while preserving the locked route.",
+      "permitted_tools": [
+        "fireworks_inference_runner",
+        "bounded_model_provider_runner",
+        "legacy_model_provider_runner",
+        "deterministic_review_generator",
+        "get_visitor_policy",
+        "search_policy",
+        "get_access_rule",
+        "get_operating_hours",
+        "get_required_documents",
+        "local_policy_context",
+        "safe_deterministic_fallback"
+      ],
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "tool_used": "local_policy_context",
+          "verification_passed": true,
+          "verification_result": {
+            "structured_output_valid": true,
+            "route_consistent": true,
+            "grounding_valid": true,
+            "fallback_used": false,
+            "grounding_policy_ids": [
+              "VP-1.1"
+            ]
+          },
+          "progress_fingerprint": "8caf541265d2c5bb639cfb2402db12c5a3220c5ed20ff2c07147899db480367e",
+          "decision": "pass",
+          "elapsed_ms": 2880
+        }
+      ],
+      "attempt_number": 1,
+      "max_attempts": 2,
+      "tools_used": [
+        "fireworks_inference_runner",
+        "local_policy_context"
+      ],
+      "verification_result": {
+        "structured_output_valid": true,
+        "route_consistent": true,
+        "grounding_valid": true,
+        "fallback_used": false,
+        "grounding_policy_ids": [
+          "VP-1.1"
+        ]
+      },
+      "evidence_references": [
+        "policy:VP-1.1"
+      ],
+      "decision": "pass",
+      "terminal_state": "success",
+      "stop_reason": "structured grounded live review verified",
+      "started_at": "2026-07-10T20:26:49.244509Z",
+      "ended_at": "2026-07-10T20:26:49.244509Z",
+      "elapsed_ms": 2880,
+      "bounded": true,
+      "no_progress_detected": false,
+      "unauthorized_tool_attempts": [],
+      "progress_fingerprint": "8caf541265d2c5bb639cfb2402db12c5a3220c5ed20ff2c07147899db480367e"
+    },
+    {
+      "run_id": "LOOP-995BC5DBD92B44EB9D281A79AFD17D03",
+      "case_id": "GTS-20260710-537004",
+      "loop_name": "human_authority",
+      "agent_name": "Authorised Human Gate",
+      "trigger_type": "sensitive_case_ready",
+      "trigger_id": "LOOP-A6B7F18F245947D88CB1AC03F3370C72",
+      "goal": "Obtain and record an authorised human outcome for a consequential case.",
+      "permitted_tools": [
+        "record_human_decision"
+      ],
+      "attempts": [],
+      "attempt_number": 0,
+      "max_attempts": 1,
+      "tools_used": [],
+      "verification_result": {
+        "human_action_required": false,
+        "status": "auto_cleared",
+        "route": "low_risk"
+      },
+      "evidence_references": [
+        "case:GTS-20260710-537004:deterministic_outcome"
+      ],
+      "decision": "pass",
+      "terminal_state": "no_op",
+      "stop_reason": "no consequential human action required",
+      "started_at": "2026-07-10T20:26:49.290722Z",
+      "ended_at": "2026-07-10T20:26:49.290722Z",
+      "elapsed_ms": 0,
+      "bounded": true,
+      "no_progress_detected": false,
+      "unauthorized_tool_attempts": [],
+      "progress_fingerprint": "e09bd9829875e176b9520f959c42a6393d1f18a7d412636335fa61bdd27253ad"
+    },
+    {
+      "run_id": "LOOP-276AA324769F4A09AC7AF6ADF15D9309",
+      "case_id": "GTS-20260710-537004",
+      "loop_name": "evidence_recording",
+      "agent_name": "Evidence Recorder",
+      "trigger_type": "workflow_state_changed",
+      "trigger_id": "GTS-20260710-537004",
+      "goal": "Persist the case, audit evidence and bounded-loop outcome exactly once.",
+      "permitted_tools": [
+        "save_case",
+        "append_audit",
+        "build_proof_packet",
+        "verify_proof_packet"
+      ],
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "tool_used": "append_audit",
+          "verification_passed": true,
+          "verification_result": {
+            "case_persisted": true,
+            "audit_event_count": 15,
+            "duplicate_safe": true
+          },
+          "progress_fingerprint": "e861e31f5fa4aabbe1113ab4a6feb26238a0169e048e13503dc15046e5057103",
+          "decision": "pass",
+          "elapsed_ms": 0
+        }
+      ],
+      "attempt_number": 1,
+      "max_attempts": 2,
+      "tools_used": [
+        "save_case",
+        "append_audit"
+      ],
+      "verification_result": {
+        "case_persisted": true,
+        "audit_event_count": 15,
+        "duplicate_safe": true
+      },
+      "evidence_references": [
+        "case:GTS-20260710-537004",
+        "audit:GTS-20260710-537004"
+      ],
+      "decision": "pass",
+      "terminal_state": "success",
+      "stop_reason": "case and audit evidence persisted",
+      "started_at": "2026-07-10T20:26:49.350070Z",
+      "ended_at": "2026-07-10T20:26:49.350070Z",
+      "elapsed_ms": 0,
+      "bounded": true,
+      "no_progress_detected": false,
+      "unauthorized_tool_attempts": [],
+      "progress_fingerprint": "e861e31f5fa4aabbe1113ab4a6feb26238a0169e048e13503dc15046e5057103"
+    }
+  ],
+  "audit_chain": [
+    {
+      "position": 1,
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "e9a814b0473f4f3b4b1b11aec35b0fb95a96aaee7e5d271c430c7618320d37bb",
+      "event": {
+        "event_id": "EVT-85BB8DA89F6F4713A9FF233D983EA900",
+        "case_id": "GTS-20260710-537004",
+        "timestamp": "2026-07-10T20:26:46.090580+00:00",
+        "event_type": "intake_received",
+        "node": "intake",
+        "message": "Visitor request received.",
+        "details": {
+          "visitor_type": "guest",
+          "requested_area": "meeting_room"
+        }
+      }
+    },
+    {
+      "position": 2,
+      "previous_hash": "e9a814b0473f4f3b4b1b11aec35b0fb95a96aaee7e5d271c430c7618320d37bb",
+      "event_hash": "5435afaa4f3e04520466bc51e26927c45628c3121b8bee89429c47e5236f20ee",
+      "event": {
+        "event_id": "EVT-207DBE7EC30C43569D465D302D76FF36",
+        "case_id": "GTS-20260710-537004",
+        "timestamp": "2026-07-10T20:26:46.122431+00:00",
+        "event_type": "loop_control_recorded",
+        "node": "loop_control",
+        "message": "Loop contract recorded: intake_validation → success.",
+        "details": {
+          "run_id": "LOOP-BF3A69A6929A4ADDBDC25B2D7D9D8FA2",
+          "loop_name": "intake_validation",
+          "agent_name": "Intake Validator",
+          "attempt_number": 1,
+          "max_attempts": 1,
+          "tools_used": [
+            "validate_operational_fields"
+          ],
+          "decision": "pass",
+          "terminal_state": "success",
+          "stop_reason": "goal verified",
+          "bounded": true,
+          "no_progress_detected": false,
+          "unauthorized_tool_attempts": [],
+          "elapsed_ms": 0
+        }
+      }
+    },
+    {
+      "position": 3,
+      "previous_hash": "5435afaa4f3e04520466bc51e26927c45628c3121b8bee89429c47e5236f20ee",
+      "event_hash": "ea4fc3dad27b455e6c24e6e6f9db860238757d14a40e5ba895bd85415a66dcf6",
+      "event": {
+        "event_id": "EVT-94E54DD39EB1429E8BA647E84C54316C",
+        "case_id": "GTS-20260710-537004",
+        "timestamp": "2026-07-10T20:26:46.144452+00:00",
+        "event_type": "validation_completed",
+        "node": "validation",
+        "message": "Operational validation completed.",
+        "details": {
+          "valid": true,
+          "missing_fields": [],
+          "notes": []
+        }
+      }
+    },
+    {
+      "position": 4,
+      "previous_hash": "ea4fc3dad27b455e6c24e6e6f9db860238757d14a40e5ba895bd85415a66dcf6",
+      "event_hash": "82b85cee551b646d69c52321666d9fa3dbded77db898c56cd6c0ddec44d334f9",
+      "event": {
+        "event_id": "EVT-825AE12647D94148A349606468C4025E",
+        "case_id": "GTS-20260710-537004",
+        "timestamp": "2026-07-10T20:26:46.175406+00:00",
+        "event_type": "loop_control_recorded",
+        "node": "loop_control",
+        "message": "Loop contract recorded: pre_model_security → success.",
+        "details": {
+          "run_id": "LOOP-ECC51B0356384C0A862314B21A4D3B1C",
+          "loop_name": "pre_model_security",
+          "agent_name": "Security Gate",
+          "attempt_number": 1,
+          "max_attempts": 1,
+          "tools_used": [
+            "scan_input"
+          ],
+          "decision": "pass",
+          "terminal_state": "success",
+          "stop_reason": "goal verified",
+          "bounded": true,
+          "no_progress_detected": false,
+          "unauthorized_tool_attempts": [],
+          "elapsed_ms": 0
+        }
+      }
+    },
+    {
+      "position": 5,
+      "previous_hash": "82b85cee551b646d69c52321666d9fa3dbded77db898c56cd6c0ddec44d334f9",
+      "event_hash": "90f968c3033a574888e8e27b6195c62f3995655073b9d3d9d8e565ed5992db9d",
+      "event": {
+        "event_id": "EVT-C2D2F75C695A4C55912F0A9A6044279B",
+        "case_id": "GTS-20260710-537004",
+        "timestamp": "2026-07-10T20:26:46.187069+00:00",
+        "event_type": "security_completed",
+        "node": "security",
+        "message": "Security screening completed.",
+        "details": {
+          "status": "passed",
+          "finding_codes": [],
+          "sanitized_notes": "Reception meeting only."
+        }
+      }
+    },
+    {
+      "position": 6,
+      "previous_hash": "90f968c3033a574888e8e27b6195c62f3995655073b9d3d9d8e565ed5992db9d",
+      "event_hash": "cf6b5d7b3072539d3f56cae0397eaeb633a6238eeb492d4cdfc7fcebd0dd5a5f",
+      "event": {
+        "event_id": "EVT-C923FE2A120342A29F74B9603EA5FF97",
+        "case_id": "GTS-20260710-537004",
+        "timestamp": "2026-07-10T20:26:46.235089+00:00",
+        "event_type": "loop_control_recorded",
+        "node": "loop_control",
+        "message": "Loop contract recorded: deterministic_routing → success.",
+        "details": {
+          "run_id": "LOOP-A246C134914F46C6BFC631AF850C753C",
+          "loop_name": "deterministic_routing",
+          "agent_name": "Risk and Policy Router",
+          "attempt_number": 1,
+          "max_attempts": 1,
+          "tools_used": [
+            "calculate_risk",
+            "select_policy"
+          ],
+          "decision": "pass",
+          "terminal_state": "success",
+          "stop_reason": "goal verified",
+          "bounded": true,
+          "no_progress_detected": false,
+          "unauthorized_tool_attempts": [],
+          "elapsed_ms": 0
+        }
+      }
+    },
+    {
+      "position": 7,
+      "previous_hash": "cf6b5d7b3072539d3f56cae0397eaeb633a6238eeb492d4cdfc7fcebd0dd5a5f",
+      "event_hash": "037e232d4b6b0c56cd0ef723fb89f68a88433501c9e52e78b131e18a737a2eeb",
+      "event": {
+        "event_id": "EVT-5AA5872492CA470EAEB528F206E58424",
+        "case_id": "GTS-20260710-537004",
+        "timestamp": "2026-07-10T20:26:46.250977+00:00",
+        "event_type": "routing_completed",
+        "node": "risk_router",
+        "message": "Deterministic risk routing completed.",
+        "details": {
+          "score": 0,
+          "route": "low_risk",
+          "factors": []
+        }
+      }
+    },
+    {
+      "position": 8,
+      "previous_hash": "037e232d4b6b0c56cd0ef723fb89f68a88433501c9e52e78b131e18a737a2eeb",
+      "event_hash": "cf96f143d0caef484b6ec74f7b3275173714e94b3d12002c00f7707437f263ed",
+      "event": {
+        "event_id": "EVT-9E33B1A476F24BD896AD3DAD364F7C0D",
+        "case_id": "GTS-20260710-537004",
+        "timestamp": "2026-07-10T20:26:46.266739+00:00",
+        "event_type": "policy_retrieved",
+        "node": "policy_retrieval",
+        "message": "Read-only policy references retrieved.",
+        "details": {
+          "policy_ids": [
+            "VP-1.1"
+          ]
+        }
+      }
+    },
+    {
+      "position": 9,
+      "previous_hash": "cf96f143d0caef484b6ec74f7b3275173714e94b3d12002c00f7707437f263ed",
+      "event_hash": "09f87b60bee594327c65b321f4ef779a19bc6deae58138233a6ed8ecb60212d4",
+      "event": {
+        "event_id": "EVT-E9A7F0EF37CC4C58B6D6EFF42093A629",
+        "case_id": "GTS-20260710-537004",
+        "timestamp": "2026-07-10T20:26:46.282770+00:00",
+        "event_type": "agent_started",
+        "node": "review_agent",
+        "message": "Bounded agent review started after deterministic controls completed.",
+        "details": {
+          "authoritative_route": "low_risk",
+          "selected_policy_ids": [
+            "VP-1.1"
+          ]
+        }
+      }
+    },
+    {
+      "position": 10,
+      "previous_hash": "09f87b60bee594327c65b321f4ef779a19bc6deae58138233a6ed8ecb60212d4",
+      "event_hash": "84486a8fe80aa35d6a6067e102a385c81d260b276a5ebb6961921ba5a2dae007",
+      "event": {
+        "event_id": "EVT-D90313694DD04830A7BF191472A223CD",
+        "case_id": "GTS-20260710-537004",
+        "timestamp": "2026-07-10T20:26:49.193140+00:00",
+        "event_type": "mcp_tool_called",
+        "node": "mcp_policy",
+        "message": "Read-only MCP tool called: local_policy_context.",
+        "details": {
+          "tool_name": "local_policy_context",
+          "arguments": {
+            "policy_id": "VP-1.1"
+          },
+          "result_summary": "VP-1.1 — Standard visitor access"
+        }
+      }
+    },
+    {
+      "position": 11,
+      "previous_hash": "84486a8fe80aa35d6a6067e102a385c81d260b276a5ebb6961921ba5a2dae007",
+      "event_hash": "96238365622a81fcb15f195d0cd24647c76aae5eac24e8706d3f0743d1d5a193",
+      "event": {
+        "event_id": "EVT-DD303A660CB7402AA8D51DDA377A7630",
+        "case_id": "GTS-20260710-537004",
+        "timestamp": "2026-07-10T20:26:49.209834+00:00",
+        "event_type": "model_response_validated",
+        "node": "review_agent",
+        "message": "Live model response passed structured, route, and policy-grounding validation.",
+        "details": {
+          "structured_output_valid": true,
+          "route_consistent": true,
+          "grounding_valid": true,
+          "grounding_policy_ids": [
+            "VP-1.1"
+          ]
+        }
+      }
+    },
+    {
+      "position": 12,
+      "previous_hash": "96238365622a81fcb15f195d0cd24647c76aae5eac24e8706d3f0743d1d5a193",
+      "event_hash": "2784a7df08025a306e250ce097a42d3d11aeeb1ed7d51f64cd0d7becee55b187",
+      "event": {
+        "event_id": "EVT-04E5B2C11F9F4FA19D998F73BBA9DC6D",
+        "case_id": "GTS-20260710-537004",
+        "timestamp": "2026-07-10T20:26:49.230198+00:00",
+        "event_type": "review_generated",
+        "node": "review_agent",
+        "message": "Bounded review recommendation generated.",
+        "details": {
+          "recommended_route": "low_risk",
+          "confidence": 1,
+          "model_mode": "fireworks",
+          "model_invoked": true,
+          "provider": "Fireworks AI serverless / AMD Act II",
+          "model_name": "accounts/fireworks/models/qwen3p7-plus",
+          "fallback_used": false,
+          "latency_ms": 2880,
+          "tool_call_count": 1,
+          "grounding_policy_ids": [
+            "VP-1.1"
+          ],
+          "route_consistent": true,
+          "structured_output_valid": true,
+          "token_usage": {
+            "prompt_tokens": 454,
+            "total_tokens": 623,
+            "completion_tokens": 169
+          },
+          "live_attempted": true,
+          "failure_stage": null,
+          "attempt_count": 1,
+          "retry_count": 0,
+          "repair_used": false,
+          "mcp_connection_reused": false,
+          "provider_request_id": "chatcmpl-98088d36946f45e29dc9d09c3cc46c65",
+          "provider_response_created_at": 1783715208,
+          "runtime_platform": "Fireworks AI — dynamically discovered AMD Act II hosted inference lane",
+          "runtime_endpoint": "https://api.fireworks.ai/inference/v1/chat/completions"
+        }
+      }
+    },
+    {
+      "position": 13,
+      "previous_hash": "2784a7df08025a306e250ce097a42d3d11aeeb1ed7d51f64cd0d7becee55b187",
+      "event_hash": "1807004936d14479ad7c3f66dfa67de8209d7e51319a1b99f922d2e7ec39512c",
+      "event": {
+        "event_id": "EVT-9CE8109A4E0041E3AABF20DDBD57344C",
+        "case_id": "GTS-20260710-537004",
+        "timestamp": "2026-07-10T20:26:49.258859+00:00",
+        "event_type": "loop_control_recorded",
+        "node": "loop_control",
+        "message": "Loop contract recorded: grounded_agent_review → success.",
+        "details": {
+          "run_id": "LOOP-A6B7F18F245947D88CB1AC03F3370C72",
+          "loop_name": "grounded_agent_review",
+          "agent_name": "Sentinel Review Agent",
+          "attempt_number": 1,
+          "max_attempts": 2,
+          "tools_used": [
+            "fireworks_inference_runner",
+            "local_policy_context"
+          ],
+          "decision": "pass",
+          "terminal_state": "success",
+          "stop_reason": "structured grounded live review verified",
+          "bounded": true,
+          "no_progress_detected": false,
+          "unauthorized_tool_attempts": [],
+          "elapsed_ms": 2880
+        }
+      }
+    },
+    {
+      "position": 14,
+      "previous_hash": "1807004936d14479ad7c3f66dfa67de8209d7e51319a1b99f922d2e7ec39512c",
+      "event_hash": "b24c2984a43fc4d21fda927a5166e7cfeb63146f585888506e95d78a82f576d8",
+      "event": {
+        "event_id": "EVT-10C4E08B7F974377927EE6FE2C84FF86",
+        "case_id": "GTS-20260710-537004",
+        "timestamp": "2026-07-10T20:26:49.306401+00:00",
+        "event_type": "loop_control_recorded",
+        "node": "loop_control",
+        "message": "Loop contract recorded: human_authority → no_op.",
+        "details": {
+          "run_id": "LOOP-995BC5DBD92B44EB9D281A79AFD17D03",
+          "loop_name": "human_authority",
+          "agent_name": "Authorised Human Gate",
+          "attempt_number": 0,
+          "max_attempts": 1,
+          "tools_used": [],
+          "decision": "pass",
+          "terminal_state": "no_op",
+          "stop_reason": "no consequential human action required",
+          "bounded": true,
+          "no_progress_detected": false,
+          "unauthorized_tool_attempts": [],
+          "elapsed_ms": 0
+        }
+      }
+    },
+    {
+      "position": 15,
+      "previous_hash": "b24c2984a43fc4d21fda927a5166e7cfeb63146f585888506e95d78a82f576d8",
+      "event_hash": "e7fea5cd7e2643255591a138f325f1b29439627a064135fe595600f15a3827ba",
+      "event": {
+        "event_id": "EVT-0D4D3F147C164701BB595CA8532CB1E1",
+        "case_id": "GTS-20260710-537004",
+        "timestamp": "2026-07-10T20:26:49.324597+00:00",
+        "event_type": "initial_workflow_completed",
+        "node": "audit",
+        "message": "Initial workflow pass completed and evidence recorded.",
+        "details": {
+          "status": "auto_cleared",
+          "route": "low_risk"
+        }
+      }
+    },
+    {
+      "position": 16,
+      "previous_hash": "e7fea5cd7e2643255591a138f325f1b29439627a064135fe595600f15a3827ba",
+      "event_hash": "2d97e218f9a7470a61cf65faeb68f3208f276b5a04c18048f19186c62e98dd41",
+      "event": {
+        "event_id": "EVT-E23D67D77FCC45999B80080AEB022833",
+        "case_id": "GTS-20260710-537004",
+        "timestamp": "2026-07-10T20:26:49.370480+00:00",
+        "event_type": "loop_control_recorded",
+        "node": "loop_control",
+        "message": "Loop contract recorded: evidence_recording → success.",
+        "details": {
+          "run_id": "LOOP-276AA324769F4A09AC7AF6ADF15D9309",
+          "loop_name": "evidence_recording",
+          "agent_name": "Evidence Recorder",
+          "attempt_number": 1,
+          "max_attempts": 2,
+          "tools_used": [
+            "save_case",
+            "append_audit"
+          ],
+          "decision": "pass",
+          "terminal_state": "success",
+          "stop_reason": "case and audit evidence persisted",
+          "bounded": true,
+          "no_progress_detected": false,
+          "unauthorized_tool_attempts": [],
+          "elapsed_ms": 0
+        }
+      }
+    },
+    {
+      "position": 17,
+      "previous_hash": "2d97e218f9a7470a61cf65faeb68f3208f276b5a04c18048f19186c62e98dd41",
+      "event_hash": "2cf8a0abab4ffaac4b7908abcf0fad7eb94589dfddee73959f3223df1e143bee",
+      "event": {
+        "event_id": "EVT-17FA20A5DEEA47BD971C2FB43BA611BD",
+        "case_id": "GTS-20260710-537004",
+        "timestamp": "2026-07-10T20:26:49.386639+00:00",
+        "event_type": "case_finalised",
+        "node": "audit",
+        "message": "Routine case auto-cleared by deterministic controls.",
+        "details": {
+          "status": "auto_cleared",
+          "route": "low_risk"
+        }
+      }
+    }
+  ],
+  "proof_principle": "No consequential AI-assisted action without attached evidence, deterministic authority and a replayable record.",
+  "disclaimer": "Synthetic educational demonstration only; not a legal, regulatory, security, immigration, sanctions or compliance decision.",
+  "signature_status": "unsigned tamper-evident packet",
+  "integrity": {
+    "algorithm": "SHA-256",
+    "canonical_profile": "GTS-CJ-1",
+    "genesis_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "case_hash": "56f0428989c9fe1d3746b533ab36c7c63635a431d01ef2e182fe191d519b773b",
+    "source_map_hash": "ab2d4e3a6aa0e186bc2f273c9ddf8cae86ce9f47474daf8fe79d996cba4b5c6a",
+    "conflict_map_hash": "f498c2f45054f13f97a0d8ef540b47e82cc699ac0b1f460bbf57cfe5975e8f76",
+    "runtime_evidence_hash": "8618f0918f654c74a5e7d69b7700b89b622dbc3538bb8aff2d594de36c7418ab",
+    "loop_control_map_hash": "78d8e08a6ef042e36259ebd0a0c666777dc19f02076eeea65d08dc13504873ab",
+    "loop_runs_hash": "c3f17fdadab2b6efd8a49f63d8d038e1501caa8372b99587b2a0e73c3b464fa5",
+    "audit_root_hash": "2cf8a0abab4ffaac4b7908abcf0fad7eb94589dfddee73959f3223df1e143bee",
+    "packet_hash": "407d3fc44818261d74f2e33a0c0a7ebb5dc91eae2835889c69e53ae369705aac",
+    "event_count": 17
+  },
+  "verification": {
+    "verified": true,
+    "portable": true,
+    "checks": {
+      "audit_chain": true,
+      "audit_root_hash": true,
+      "case_hash": true,
+      "source_map_hash": true,
+      "conflict_map_hash": true,
+      "packet_hash": true,
+      "runtime_evidence_hash": true,
+      "loop_control_map_hash": true,
+      "loop_runs_hash": true
+    },
+    "failed_checks": [],
+    "first_invalid_event_position": null,
+    "algorithm": "SHA-256",
+    "canonical_profile": "GTS-CJ-1",
+    "signature_status": "unsigned"
+  }
+}
